@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trail Day | Walk Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a class="brand" href="#top">Trail Day</a>
+            <nav aria-label="Main navigation">
+                <a href="#routes">Explore routes</a>
+                <a href="#plan">My plan</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top" class="wrap">
+        <section class="hero" aria-labelledby="page-title">
+            <div>
+                <h1 id="page-title">Find your next walk</h1>
+                <p>Compare sample routes by difficulty and put together a walk plan.</p>
+                <a class="button" href="#routes">Explore the routes</a>
+            </div>
+            <img src="assets/nature-trail.png" alt="Illustrated nature trail entrance with a wooden sign" width="480" height="240">
+        </section>
+
+        <section id="routes" aria-labelledby="routes-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="routes-title">Explore routes</h2>
+                    <p id="route-count" class="subtle" role="status"></p>
+                </div>
+                <div class="filters">
+                    <div>
+                        <label for="route-search">Search routes</label>
+                        <input id="route-search" type="search" placeholder="e.g. pond">
+                    </div>
+                    <div>
+                        <label for="difficulty">Difficulty</label>
+                        <select id="difficulty">
+                            <option value="">All levels</option>
+                            <option>Easy</option>
+                            <option>Moderate</option>
+                            <option>Challenging</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="route-grid" id="route-list"></div>
+        </section>
+
+        <section id="plan" class="plan" aria-labelledby="plan-title">
+            <h2 id="plan-title">My walk plan</h2>
+            <p class="subtle" id="plan-summary">0 walks planned</p>
+            <form id="plan-form" hidden>
+                <h3 id="form-title">Schedule a walk</h3>
+                <div class="form-fields">
+                    <div>
+                        <label for="walk-date">Walk date</label>
+                        <input id="walk-date" type="date" required>
+                    </div>
+                    <div>
+                        <label for="walk-note">Note (optional)</label>
+                        <input id="walk-note" maxlength="100" placeholder="e.g. Bring water">
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit">Save walk</button>
+                    <button class="secondary" id="cancel" type="button">Cancel</button>
+                </div>
+            </form>
+            <p id="message" role="status"></p>
+            <ul id="plan-list"></ul>
+            <p id="empty-plan">Choose a route above to add your first walk.</p>
+        </section>
+        <noscript><p>Enable JavaScript to browse the routes and build your walk plan.</p></noscript>
+    </main>
+
+    <footer>
+        <div class="wrap">Dhariq Anvar J · Final Web Development Project</div>
+    </footer>
+</body>
+</html>
